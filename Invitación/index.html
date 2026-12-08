@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laura Mariela - Cena de Graduación</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#fff2f5;color:#5a3a42;text-align:center;font-family:'Poppins',sans-serif;overflow-x:hidden}
+  .portada{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;background:linear-gradient(rgba(255,240,243,.1),rgba(255,214,224,.45)),url('portada.jpg') center/cover;position:relative}
+  .portada>*{position:relative;z-index:2}
+  .portada .etiqueta{background:rgba(255,255,255,.7);padding:8px 18px;border-radius:20px;letter-spacing:3px;font-size:12px;font-weight:600;color:#b76e79;text-transform:uppercase}
+  .portada h1{font-family:'Playfair Display',serif;font-size:56px;line-height:1.05;margin:18px 0;color:#7a3b4a;text-shadow:0 2px 15px #fff}
+  .cursiva{font-family:'Great Vibes',cursive;font-size:68px;color:#8e4a5a;line-height:1}
+  .btn{background:linear-gradient(135deg,#f2a7b8,#d98a9a);color:#fff;padding:16px 36px;border-radius:30px;text-decoration:none;font-weight:600;display:inline-block;margin-top:20px;box-shadow:0 8px 20px rgba(217,138,154,.4);border:none;cursor:pointer;font-size:16px}
+  .btn-dorado{background:linear-gradient(135deg,#e8c88a,#c9a24b);color:#fff}
+  .btn-blanco{background:#fff;color:#8e4a5a;border:1px solid #ffd0da;box-shadow:0 5px 15px rgba(0,0,0,.08)}
+  .seccion{padding:60px 20px;background:#fff2f5}
+  .seccion.rosa{background:#ffdde6}
+  .seccion h2{font-family:'Playfair Display',serif;color:#8e4a5a;font-size:32px;margin-bottom:8px}
+  .seccion .sub{color:#b76e79;font-size:14px;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+  .caja{background:#fff;padding:25px;border-radius:20px;max-width:560px;margin:20px auto;box-shadow:0 10px 30px rgba(183,110,121,.15);border:1px solid #ffe0e8}
+  #contador{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+  .num{background:#fff;border-radius:15px;padding:15px 10px;min-width:70px;box-shadow:0 5px 15px rgba(0,0,0,.07)}
+  .num b{display:block;font-family:'Playfair Display',serif;font-size:28px;color:#7a3b4a}
+  .num span{font-size:11px;letter-spacing:1px;color:#b76e79;text-transform:uppercase}
+  .fotos{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;max-width:900px;margin:0 auto}
+  .fotos img{width:160px;height:220px;object-fit:cover;border-radius:16px;border:4px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.1)}
+  .reveal{opacity:0;transform:translateY(30px);transition:all .8s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  #btnMusica{position:fixed;bottom:20px;right:20px;z-index:100;width:55px;height:55px;border-radius:50%;background:#fff;border:none;box-shadow:0 5px 15px rgba(0,0,0,.2);font-size:22px;cursor:pointer}
+  .divider{font-size:28px;color:#d9a0a8;margin:10px 0}
+  .foto-grande{width:100%;max-width:420px;height:520px;object-fit:cover;border-radius:20px;border:6px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+  .musica-info{font-size:12px;color:#b76e79;margin-top:8px}
+  .calendario{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .calendario a, .calendario button{font-size:14px;padding:12px 20px}
+  .mapa{width:100%;height:320px;border:0;border-radius:16px;margin-top:18px;box-shadow:0 5px 15px rgba(0,0,0,.08)}
+</style>
+</head>
+<body>
+
+<audio id="musica" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+<button id="btnMusica" onclick="toggleMusica()">🎵</button>
+
+<div class="portada" id="inicio">
+  <div class="etiqueta">Cena de Celebración de Graduación</div>
+  <h1>LAURA MARIELA<br>BLANCO TORREZ</h1>
+  <div class="cursiva">¡Lo logramos!</div>
+  <p style="margin-top:12px;font-weight:300">Viernes 11 de Diciembre 2026 • 7:00 PM</p>
+  <button class="btn btn-dorado" onclick="abrirInvitacion()">✨ Abrir Invitación ✨</button>
+  <p class="musica-info">🎶 Viva La Vida - Coldplay</p>
+</div>
+
+<div class="seccion reveal" id="detalles">
+  <h2>¿Cuándo?</h2>
+  <div class="sub">Guárdalo en tu calendario</div>
+  <p><b>Viernes 11 de Diciembre 2026</b><br>Desde las 7:00 PM hasta las 11:00 PM</p>
+  <div class="calendario">
+    <a class="btn btn-blanco" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cena+de+Graduaci%C3%B3n+-+Laura+Mariela&dates=20261211T230000Z/20261212T030000Z&details=%C2%A1Lo+logramos!+Cena+de+celebraci%C3%B3n+de+graduaci%C3%B3n+de+Laura+Mariela+Blanco+Torrez&location=Cena+de+Celebraci%C3%B3n+de+Graduaci%C3%B3n" target="_blank">📅 Google Calendar</a>
+    <button class="btn btn-blanco" onclick="descargarICS()">📱 Calendario del Celular</button>
+  </div>
+  <h2 style="margin-top:40px">Faltan pocos días</h2>
+  <div class="sub">Para nuestra noche especial</div>
+  <div id="contador">
+    <div class="num"><b id="d">00</b><span>Días</span></div>
+    <div class="num"><b id="h">00</b><span>Horas</span></div>
+    <div class="num"><b id="m">00</b><span>Min</span></div>
+    <div class="num"><b id="s">00</b><span>Seg</span></div>
+  </div>
+  <div class="divider">✦ ✦ ✦</div>
+</div>
+
+<div class="seccion rosa reveal">
+  <h2>¿Dónde?</h2>
+  <div class="sub">Te esperamos ahí</div>
+  <div class="caja">
+    <p style="font-family:'Playfair Display',serif;font-size:20px">Cena de Celebración de Graduación</p>
+    <p style="margin:10px 0;color:#888">Toca el mapa para abrirlo en Maps</p>
+    <iframe class="mapa" src="https://maps.google.com/maps?q=https://maps.app.goo.gl/vPT9yDh878ranNzn9&output=embed" loading="lazy" allowfullscreen></iframe>
+    <a class="btn" href="https://maps.app.goo.gl/vPT9yDh878ranNzn9?g_st=ac" target="_blank">Cómo llegar 📍</a>
+  </div>
+</div>
+
+<div class="seccion reveal">
+  <h2>Nuestra Graduada</h2>
+  <div class="sub">Con mucho orgullo</div>
+  <img class="foto-grande" src="foto2.jpg">
+  <p style="margin-top:15px;font-family:'Great Vibes',cursive;font-size:32px;color:#8e4a5a">Laura Blanco</p>
+</div>
+
+<div class="seccion rosa reveal">
+  <h2>Nuestros Momentos</h2>
+  <div class="sub"> recuerdos inolvidables</div>
+  <div class="fotos">
+    <img src="foto1.jpg"><img src="foto2.jpg"><img src="foto3.jpg"><img src="foto4.jpg"><img src="foto5.jpg"><img src="foto6.jpg"><img src="foto7.jpg"><img src="foto8.jpg"><img src="foto9.jpg"><img src="foto10.jpg"><img src="foto11.jpg"><img src="foto12.jpg"><img src="foto13.jpg"><img src="foto14.jpg"><img src="foto15.jpg"><img src="foto16.jpg"><img src="foto17.jpg"><img src="foto18.jpg"><img src="foto19.jpg"><img src="foto20.jpg"><img src="foto21.jpg"><img src="foto22.jpg">
+  </div>
+</div>
+
+<div class="seccion reveal">
+  <h2>¿Vas a venir?</h2>
+  <div class="sub">Confirma tu asistencia</div>
+  <p>Nos encantaría celebrar contigo</p>
+  <a class="btn" href="https://wa.me/59165725613?text=Hola,%20confirmo%20mi%20asistencia%20a%20la%20Cena%20de%20Graduaci%C3%B3n%20de%20Laura%20Mariela" target="_blank">Confirmar por WhatsApp 💬</a>
+  <p style="margin-top:12px;color:#888">Cel. 65725613</p>
+  <p style="margin-top:25px;font-family:'Great Vibes',cursive;font-size:28px">Con cariño, Familia Blanco Torrez</p>
+</div>
+
+<script>
+  const audio = document.getElementById('musica');
+  let sonando = false;
+  function abrirInvitacion(){
+    audio.play().catch(()=>{});
+    sonando = true;
+    document.getElementById('btnMusica').innerHTML = '⏸️';
+    document.getElementById('detalles').scrollIntoView({behavior:'smooth'});
+  }
+  function toggleMusica(){
+    if(sonando){ audio.pause(); document.getElementById('btnMusica').innerHTML='🎵'; sonando=false; }
+    else{ audio.play(); document.getElementById('btnMusica').innerHTML='⏸️'; sonando=true; }
+  }
+  function descargarICS(){
+    const ics = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART:20261211T190000\r\nDTEND:20261211T230000\r\nSUMMARY:Cena de Graduación - Laura Mariela\r\nDESCRIPTION:¡Lo logramos! Cena de celebración de graduación de Laura Mariela Blanco Torrez\r\nLOCATION:Cena de Celebración de Graduación\r\nEND:VEVENT\r\nEND:VCALENDAR";
+    const blob = new Blob([ics], {type:'text/calendar'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Cena-Graduacion-Laura-Mariela.ics';
+    a.click();
+  }
+  const fecha = new Date("2026-12-11T19:00:00").getTime();
+  setInterval(()=>{
+    const falta = fecha - new Date().getTime();
+    document.getElementById('d').innerHTML = Math.floor(falta/(1000*60*60*24));
+    document.getElementById('h').innerHTML = Math.floor((falta%(1000*60*60*24))/(1000*60*60));
+    document.getElementById('m').innerHTML = Math.floor((falta%(1000*60*60))/(1000*60));
+    document.getElementById('s').innerHTML = Math.floor((falta%(1000*60))/1000);
+  },1000);
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+  },{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
